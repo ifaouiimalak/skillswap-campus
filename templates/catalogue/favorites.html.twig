@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes Favoris — SkillSwap Campus{% endblock %}
+
+{% block body %}
+<h1 class="h3 fw-bold mb-4">Mes offres favorites</h1>
+<div class="row g-3">
+    {% for offer in favorites %}
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100 p-3">
+                <h2 class="h5">{{ offer.title }}</h2>
+                <p class="small text-muted">{{ offer.skill.name }} · {{ offer.priceCredits }}h</p>
+                <a href="{{ path('app_catalogue_show', {id: offer.id}) }}" class="btn btn-sm btn-primary mt-auto">Voir l'offre</a>
+            </div>
+        </div>
+    {% else %}
+        <div class="col-12"><p class="text-muted">Vous n'avez encore aucun favori.</p></div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+{% block title %}Créneaux{% endblock %}
+{% block body %}
+<div class="d-flex justify-content-between mb-3"><h1 class="h3 fw-bold">Créneaux disponibles</h1><a href="{{ path('app_availability_new') }}" class="btn btn-primary btn-sm">+ Nouveau créneau</a></div>
+<table class="table bg-white shadow-sm">
+    <thead><tr><th>Offre</th><th>Créneau</th><th>État</th></tr></thead>
+    <tbody>
+    {% for a in availabilities %}
+        <tr><td>{{ a.offer.title }}</td><td>{{ a.label }}</td><td>{{ a.isBooked ? 'Réservé' : 'Libre' }}</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
