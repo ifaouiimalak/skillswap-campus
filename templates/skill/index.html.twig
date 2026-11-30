@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+{% block title %}Compétences{% endblock %}
+{% block body %}
+<div class="d-flex justify-content-between mb-3"><h1 class="h3 fw-bold">Compétences</h1><a href="{{ path('app_skill_new') }}" class="btn btn-primary btn-sm">+ Ajouter</a></div>
+<ul class="list-group shadow-sm">
+{% for s in skills %}
+    <li class="list-group-item d-flex justify-content-between">
+        <span><strong>{{ s.name }}</strong> ({{ s.category }})</span>
+        <a href="{{ path('app_skill_edit', {id: s.id}) }}" class="btn btn-sm btn-outline-primary">Modifier</a>
+    </li>
+{% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends 'base.html.twig' %}
+{% block title %}Nouveau créneau{% endblock %}
+{% block body %}
+<div class="card border-0 shadow-sm p-4">
+    <h1 class="h4 fw-bold mb-3">Ajouter un créneau</h1>
+    {{ form_start(form) }}{{ form_widget(form) }}<button class="btn btn-primary mt-2">Ajouter</button>{{ form_end(form) }}
+</div>
+{% endblock %}
