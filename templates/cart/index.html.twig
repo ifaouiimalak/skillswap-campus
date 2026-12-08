@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon Panier — SkillSwap Campus{% endblock %}
+
+{% block body %}
+<h1 class="h3 fw-bold mb-4">Panier multi-ateliers</h1>
+
+{% if items is empty %}
+    <div class="alert alert-info">Votre panier est vide. <a href="{{ path('app_catalogue') }}">Parcourir le catalogue</a>.</div>
+{% else %}
+    <div class="card border-0 shadow-sm mb-4">
+        <table class="table mb-0">
+            <thead><tr><th>Offre</th><th>Créneau</th><th>Crédits</th><th>Prix simulé</th><th></th></tr></thead>
+            <tbody>
+            {% for key, item in items %}
+                <tr>
+                    <td>{{ item.offer.title }}</td>
+                    <td>{{ item.availability.label }}</td>
+                    <td>{{ item.offer.priceCredits }} h</td>
+                    <td>{{ item.offer.priceEur }} TND</td>
+                    <td>
+                        <form method="post" action="{{ path('app_cart_remove', {key: key}) }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('cart_remove_' ~ key) }}">
+                            <button class="btn btn-sm btn-outline-danger">Retirer</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <form method="post" action="{{ path('app_cart_checkout') }}" class="card border-0 shadow-sm p-4">
+        <input type="hidden" name="_token" value="{{ csrf_token('cart_checkout') }}">
+        <h2 class="h5 fw-bold mb-3">Mode de règlement</h2>
+        <div class="form-check mb-2">
+            <input class="form-check-input" type="radio" name="payment_method" value="credits" id="payCredits" checked>
+            <label class="form-check-label" for="payCredits">Portefeuille crédits-temps (Total : <strong>{{ totals.credits }} h</strong>)</label>
+        </div>
+        <div class="form-check mb-3">
+            <input class="form-check-input" type="radio" name="payment_method" value="simulated_card" id="payCard">
+            <label class="form-check-label" for="payCard">Paiement simulé par carte (Total : <strong>{{ totals.eur|number_format(2) }} TND</strong>)</label>
+        </div>
+        <button type="submit" class="btn btn-success">Confirmer la réservation</button>
+    </form>
+{% endif %}
+{% endblock %}
