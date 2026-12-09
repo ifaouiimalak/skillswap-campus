@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes Réservations — SkillSwap Campus{% endblock %}
+
+{% block body %}
+<h1 class="h3 fw-bold mb-4">Historique des réservations</h1>
+<div class="card border-0 shadow-sm">
+    <table class="table table-hover mb-0">
+        <thead><tr><th>#</th><th>Offre</th><th>Créneau</th><th>Statut</th><th>Code session</th><th>Actions</th></tr></thead>
+        <tbody>
+        {% for b in bookings %}
+            <tr>
+                <td>#{{ b.id }}</td>
+                <td>{{ b.offer.title }}</td>
+                <td>{{ b.availability.label }}</td>
+                <td><span class="badge bg-primary">{{ b.status }}</span></td>
+                <td><code>{{ b.session ? b.session.sessionCode : '-' }}</code></td>
+                <td><a href="{{ path('app_booking_show', {id: b.id}) }}" class="btn btn-sm btn-outline-primary">Ouvrir</a></td>
+            </tr>
+        {% else %}
+            <tr><td colspan="6" class="text-muted text-center py-4">Aucune réservation enregistrée.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

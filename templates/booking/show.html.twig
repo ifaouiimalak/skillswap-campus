@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Réservation #{{ booking.id }} — SkillSwap Campus{% endblock %}
+
+{% block body %}
+<div class="row g-4">
+    <div class="col-md-7">
+        <div class="card border-0 shadow-sm p-4">
+            <h1 class="h4 fw-bold">Réservation #{{ booking.id }} — {{ booking.offer.title }}</h1>
+            <p class="mb-1"><strong>Statut actuel :</strong> <span class="badge bg-primary">{{ booking.status }}</span></p>
+            <p class="mb-1"><strong>Créneau :</strong> {{ booking.availability.label }}</p>
+            <p class="mb-3"><strong>Mentor :</strong> {{ booking.offer.mentor.fullName }}</p>
+
+            <div class="d-flex flex-wrap gap-2 mb-4">
+                {% if booking.status == 'confirme' %}
+                    <form method="post" action="{{ path('app_booking_transition', {id: booking.id, target: 'en_cours'}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('booking_tx_' ~ booking.id) }}">
+                        <button class="btn btn-sm btn-info text-white">Démarrer la séance</button>
+                    </form>
+                {% endif %}
+                {% if booking.status == 'en_cours' %}
+                    <form method="post" action="{{ path('app_booking_transition', {id: booking.id, target: 'termine'}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('booking_tx_' ~ booking.id) }}">
+                        <button class="btn btn-sm btn-success">Clôturer la séance (créditer le mentor)</button>
+                    </form>
+                {% endif %}
+                {% if booking.status in ['en_attente', 'confirme'] %}
+                    <form method="post" action="{{ path('app_booking_transition', {id: booking.id, target: 'annule'}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('booking_tx_' ~ booking.id) }}">
+                        <button class="btn btn-sm btn-outline-danger">Annuler</button>
+                    </form>
+                {% endif %}
+                {% if booking.status == 'termine' %}
+                    <a href="{{ path('app_review_new', {offerId: booking.offer.id}) }}" class="btn btn-sm btn-warning">Laisser un avis ★</a>
+                {% endif %}
+            </div>
+
+            <h2 class="h6 fw-bold">Journal des transitions (serveur)</h2>
+            <ul class="list-group list-group-flush small">
+                {% for entry in booking.statusHistory %}
+                    <li class="list-group-item px-0">{{ entry.at }} — {{ entry.from }} → <strong>{{ entry.to }}</strong> ({{ entry.actor }})</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-md-5">
+        {% if booking.session %}
+            <div class="card border-0 shadow-sm p-4 text-center">
+                <h2 class="h5 fw-bold">QR / Code de session</h2>
+                <p class="display-6 fw-bold text-primary my-2">{{ booking.session.sessionCode }}</p>
+                <div class="p-3 bg-light border rounded d-inline-block mx-auto mb-2">
+                    <code class="small">{{ booking.session.qrPayload }}</code>
+                </div>
+                <p class="small text-muted mb-0">
+                    Mentor crédité : <strong>{{ booking.session.mentorCredited ? 'Oui (+1h)' : 'À la clôture' }}</strong>
+                </p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
