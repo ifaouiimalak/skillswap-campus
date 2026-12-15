@@ -1,51 +1,38 @@
-# SkillSwap Campus — Projet Symfony 
+# SkillSwap Campus — Projet Symfony 7 (Groupe 4)
 
 **SkillSwap Campus** est une marketplace d'échange de compétences où étudiants et jeunes professionnels réservent des sessions de mentorat ou proposent leurs savoir-faire. Les échanges sont réglés par paiement simulé ou par portefeuille de crédits-temps (**1 heure enseignée = 1 heure réservée**).
 
-## Stack technique
+## Équipe & Branches Git
 
-- **Backend** : Symfony 7.2, PHP 8.2+, Doctrine ORM, Twig, Security, Validator
-- **Base de données** : MySQL / PostgreSQL
-- **Frontend & UI** : Bootstrap 5, Stimulus, Chart.js
-- **Bundles** : `VichUploaderBundle`, `KnpPaginatorBundle`
-
-## Répartition de l'équipe et branches Git
-
-| Membre | Périmètre principal | Entités gérées | Branche Git |
+| Membre | Périmètre principal | Entités | Branche Git |
 | :--- | :--- | :--- | :--- |
-| **Ifaoui Malak** (Membre 1) | Authentification, sécurité et espace client | `User` (profils, rôles, sécurité) | `feature/auth` |
-| **Imene Chaibi** (Membre 2) | Catalogue, compétences et parcours | `Skill`, `Offer`, `Availability`, `LearningPath` | `feature/catalogue` |
-| **Med Rayen Chaabi** (Membre 3) | Transactions, réservations et crédits-temps | `Booking`, `Session`, `Wallet`, `Transaction` | `feature/booking` |
-| **Seif Badrouchi** (Membre 4) | Administration, statistiques, gamification et UI | `Review`, `Badge`, Dashboard et Fixtures | `feature/admin-ui` |
+| **Ifaoui Malak** (Membre 1) | Authentification, sécurité, profil & messagerie | `User`, `Message` | `feature/auth` |
+| **Imene Chaibi** (Membre 2) | Catalogue, recherche multicritère, uploads & favoris | `Skill`, `Offer`, `Availability`, `LearningPath` | `feature/catalogue` |
+| **Med Rayen Chaabi** (Membre 3) | Panier, réservations, workflow, QR/code & crédits-temps | `Booking`, `Session`, `Wallet`, `Transaction` | `feature/booking` |
+| **Seif Badrouchi** (Membre 4) | Avis, badges, dashboard Chart.js, modération, fixtures & UI | `Review`, `Badge` | `feature/admin-ui` |
 
-## Installation locale
+## Installation & Lancement
 
 ```bash
-# 1. Installer les dépendances PHP
 composer install
-
-# 2. Configurer la base de données dans .env.local
 cp .env .env.local
-# Modifier DATABASE_URL dans .env.local
-
-# 3. Créer la base de données et lancer les migrations
+# Configurer DATABASE_URL dans .env.local
 php bin/console doctrine:database:create
+php bin/console make:migration
 php bin/console doctrine:migrations:migrate
-
-# 4. Lancer le serveur local
+php bin/console doctrine:fixtures:load
 symfony server:start
-# ou : php -S 127.0.0.1:8000 -t public
 ```
 
-## Workflow Git
+## Comptes de démo (Fixtures)
 
-- `main` : version stable (tags `v0.1-base`, `v0.5-mvp`, `v1.0-demo`)
-- `develop` : branche d'intégration commune
-- `feature/*` : une branche dédiée par membre avec Pull Request relue avant fusion dans `develop`
+Mot de passe commun : `SkillSwap@2026`
+- **Admin** : `admin@skillswap.tn`
+- **Staff** : `staff@skillswap.tn`
+- **Membres** : `malak@skillswap.tn`, `imene@skillswap.tn`, `rayen@skillswap.tn`, `seif@skillswap.tn`
 
-### Premier push vers GitHub (à exécuter une seule fois)
+## Tests fonctionnels
 
 ```bash
-git push -u origin --all
-git push origin --tags
+php bin/phpunit
 ```

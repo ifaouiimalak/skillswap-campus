@@ -4,19 +4,143 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}SkillSwap Campus{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --sw-primary: #4f46e5;
+            --sw-primary-dark: #3730a3;
+            --sw-indigo-deep: #1e1b4b;
+            --sw-accent: #f59e0b;
+            --sw-emerald: #10b981;
+            --sw-bg: #f5f7fb;
+            --sw-card-border: rgba(30, 27, 75, 0.07);
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            background-color: var(--sw-bg);
+            color: #1e293b;
+        }
+        h1, h2, h3, h4, h5, .navbar-brand, .display-5, .display-6 {
+            font-family: 'Outfit', sans-serif;
+            letter-spacing: -0.02em;
+        }
+        .sw-navbar {
+            background: linear-gradient(135deg, var(--sw-indigo-deep) 0%, #312e81 55%, var(--sw-primary) 100%);
+            backdrop-filter: blur(10px);
+        }
+        .sw-navbar .nav-link {
+            color: rgba(255, 255, 255, 0.85) !important;
+            font-weight: 500;
+            border-radius: 999px;
+            padding: 0.45rem 0.9rem !important;
+            transition: all 0.2s ease;
+        }
+        .sw-navbar .nav-link:hover {
+            color: #fff !important;
+            background: rgba(255, 255, 255, 0.14);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--sw-primary) 0%, #6366f1 100%);
+            border: none;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--sw-primary-dark) 0%, var(--sw-primary) 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(79, 70, 229, 0.32);
+        }
+        .btn-outline-primary {
+            color: var(--sw-primary);
+            border-color: var(--sw-primary);
+        }
+        .btn-outline-primary:hover {
+            background-color: var(--sw-primary);
+            border-color: var(--sw-primary);
+        }
+        .text-primary { color: var(--sw-primary) !important; }
+        .bg-primary { background-color: var(--sw-primary) !important; }
+        .card {
+            border: 1px solid var(--sw-card-border) !important;
+            border-radius: 1rem !important;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04) !important;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+        .sw-card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 30px rgba(79, 70, 229, 0.12) !important;
+        }
+        .sw-hero {
+            background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 50%, #6366f1 100%);
+            color: #fff;
+            border-radius: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .sw-hero::after {
+            content: '';
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            right: -60px;
+            top: -80px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.28) 0%, rgba(245, 158, 11, 0) 70%);
+            pointer-events: none;
+        }
+        .sw-pill-badge {
+            background: rgba(245, 158, 11, 0.18);
+            color: #fde68a;
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            font-weight: 600;
+        }
+        .form-control, .form-select {
+            border-radius: 0.65rem;
+            border-color: #dbe2ea;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: var(--sw-primary);
+            box-shadow: 0 0 0 0.2rem rgba(79, 70, 229, 0.15);
+        }
+    </style>
     {% block stylesheets %}{% endblock %}
 </head>
-<body class="bg-light d-flex flex-column min-vh-100">
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="{{ path('app_home') }}">SkillSwap Campus</a>
+<body class="d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-expand-lg navbar-dark sw-navbar shadow-sm sticky-top">
+        <div class="container py-1">
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="{{ path('app_home') }}">
+                <span class="badge rounded-3 bg-warning text-dark px-2 py-1"><i class="bi bi-lightning-charge-fill"></i></span>
+                <span>SkillSwap Campus</span>
+            </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="mainNav">
-                <ul class="navbar-nav me-auto">
-                    <li class="nav-item"><a class="nav-link" href="{{ path('app_home') }}">Accueil</a></li>
+                <ul class="navbar-nav me-auto gap-1 ms-lg-3">
+                    <li class="nav-item"><a class="nav-link" href="{{ path('app_catalogue') }}"><i class="bi bi-grid me-1"></i>Catalogue</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ path('app_learning_path_index') }}"><i class="bi bi-signpost-split me-1"></i>Parcours</a></li>
+                    {% if app.user %}
+                        <li class="nav-item"><a class="nav-link" href="{{ path('app_cart_index') }}"><i class="bi bi-bag me-1"></i>Panier</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ path('app_booking_index') }}"><i class="bi bi-calendar-check me-1"></i>Réservations</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ path('app_wallet_index') }}"><i class="bi bi-coin me-1"></i>Crédits-temps</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ path('app_catalogue_favorites') }}"><i class="bi bi-heart me-1"></i>Favoris</a></li>
+                    {% endif %}
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <li class="nav-item"><a class="nav-link text-warning fw-semibold" href="{{ path('app_admin_dashboard') }}"><i class="bi bi-speedometer2 me-1"></i>Admin</a></li>
+                    {% endif %}
+                </ul>
+                <ul class="navbar-nav align-items-lg-center gap-2">
+                    {% if app.user %}
+                        <li class="nav-item"><a class="nav-link fw-semibold text-white" href="{{ path('app_account_dashboard') }}"><i class="bi bi-person-circle me-1"></i>{{ app.user.fullName }}</a></li>
+                        <li class="nav-item"><a class="btn btn-outline-light btn-sm rounded-pill px-3" href="{{ path('app_logout') }}">Déconnexion</a></li>
+                    {% else %}
+                        <li class="nav-item"><a class="nav-link" href="{{ path('app_login') }}">Connexion</a></li>
+                        <li class="nav-item"><a class="btn btn-warning text-dark fw-semibold btn-sm rounded-pill px-3" href="{{ path('app_register') }}">Inscription</a></li>
+                    {% endif %}
                 </ul>
             </div>
         </div>
@@ -25,19 +149,19 @@
     <main class="container py-4 flex-grow-1">
         {% for label, messages in app.flashes %}
             {% for message in messages %}
-                <div class="alert alert-{{ label }} alert-dismissible fade show" role="alert">
+                <div class="alert alert-{{ label }} alert-dismissible fade show rounded-3 shadow-sm border-0" role="alert">
                     {{ message }}
                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                 </div>
             {% endfor %}
         {% endfor %}
-
         {% block body %}{% endblock %}
     </main>
 
     <footer class="bg-white border-top py-3 mt-auto">
-        <div class="container text-center text-muted small">
-            SkillSwap Campus — Projet Symfony 7 (Groupe 4)
+        <div class="container d-flex flex-wrap justify-content-between align-items-center text-muted small">
+            <span><strong>SkillSwap Campus</strong> — Marketplace d'échange de compétences (Symfony 7)</span>
+            <span>Groupe 4 · Ifaoui Malak · Imene Chaibi · Med Rayen Chaabi · Seif Badrouchi</span>
         </div>
     </footer>
 

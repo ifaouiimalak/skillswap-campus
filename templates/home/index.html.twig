@@ -1,16 +1,52 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}SkillSwap Campus — Accueil{% endblock %}
+{% block title %}SkillSwap Campus — Échange de compétences{% endblock %}
 
 {% block body %}
-<div class="p-5 mb-4 bg-white rounded-3 shadow-sm border">
-    <div class="container-fluid py-3">
-        <h1 class="display-5 fw-bold text-primary">SkillSwap Campus</h1>
-        <p class="col-md-8 fs-5 text-secondary">
-            Marketplace d'échange de compétences où étudiants et jeunes professionnels réservent des sessions de mentorat
-            ou partagent leurs savoir-faire grâce au système de crédits-temps (1h enseignée = 1h réservée).
-        </p>
-        <span class="badge bg-success">Symfony 7 — Socle initial (v0.1-base)</span>
+<div class="sw-hero p-5 mb-5 shadow">
+    <div class="row align-items-center position-relative" style="z-index: 1;">
+        <div class="col-lg-8">
+            <span class="badge rounded-pill sw-pill-badge px-3 py-2 mb-3">
+                <i class="bi bi-clock-history me-1"></i> 1 heure enseignée = 1 heure réservée
+            </span>
+            <h1 class="display-5 fw-bold mb-3">Apprenez &amp; partagez vos compétences sur le campus</h1>
+            <p class="lead text-white-50 mb-4">
+                Réservez des sessions de mentorat entre étudiants et jeunes professionnels, suivez des parcours guidés
+                et gagnez des crédits-temps en partageant votre savoir-faire.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+                <a href="{{ path('app_catalogue') }}" class="btn btn-warning text-dark fw-bold btn-lg rounded-pill px-4">
+                    <i class="bi bi-compass me-1"></i> Explorer le catalogue
+                </a>
+                <a href="{{ path('app_learning_path_index') }}" class="btn btn-outline-light btn-lg rounded-pill px-4">
+                    <i class="bi bi-map me-1"></i> Voir les parcours
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card h-100 p-4 sw-card-hover">
+            <div class="text-primary fs-2 mb-2"><i class="bi bi-coin"></i></div>
+            <h2 class="h5 fw-bold">Crédits-temps équitables</h2>
+            <p class="text-muted small mb-0">Enseignez 1h à un pair pour gagner 1 crédit-temps et réserver n'importe quel atelier du campus.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 p-4 sw-card-hover">
+            <div class="text-success fs-2 mb-2"><i class="bi bi-qr-code-scan"></i></div>
+            <h2 class="h5 fw-bold">Sessions vérifiées par QR</h2>
+            <p class="text-muted small mb-0">Chaque réservation confirmée génère un code unique et crédite automatiquement le mentor à la clôture.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 p-4 sw-card-hover">
+            <div class="text-warning fs-2 mb-2"><i class="bi bi-award"></i></div>
+            <h2 class="h5 fw-bold">Parcours &amp; Badges</h2>
+            <p class="text-muted small mb-0">Progressez étape par étape avec nos feuilles de route et débloquez des certificats de réussite.</p>
+        </div>
     </div>
 </div>
 {% endblock %}

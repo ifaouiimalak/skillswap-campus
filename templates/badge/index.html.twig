@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+{% block title %}Badges{% endblock %}
+{% block body %}
+<div class="d-flex justify-content-between mb-3"><h1 class="h3 fw-bold">Badges & Gamification</h1><a href="{{ path('app_admin_badge_new') }}" class="btn btn-primary btn-sm">+ Nouveau badge</a></div>
+<ul class="list-group shadow-sm">
+{% for b in badges %}
+    <li class="list-group-item">{{ b.icon }} <strong>{{ b.name }}</strong> ({{ b.code }}) — {{ b.description }}</li>
+{% endfor %}
+</ul>
+{% endblock %}
