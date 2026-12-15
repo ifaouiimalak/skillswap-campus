@@ -1,0 +1,82 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modération & Gestion — SkillSwap Campus{% endblock %}
+
+{% block body %}
+<h1 class="h3 fw-bold mb-4">Modération, Utilisateurs & Litiges</h1>
+
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-white fw-bold">Offres en attente de validation</div>
+    <table class="table mb-0">
+        <thead><tr><th>Offre</th><th>Mentor</th><th>Actions</th></tr></thead>
+        <tbody>
+        {% for o in pendingOffers %}
+            <tr>
+                <td>{{ o.title }}</td>
+                <td>{{ o.mentor.fullName }}</td>
+                <td class="d-flex gap-1">
+                    <form method="post" action="{{ path('app_admin_offer_status', {id: o.id, status: 'approved'}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('mod_offer_' ~ o.id) }}">
+                        <button class="btn btn-sm btn-success">Valider</button>
+                    </form>
+                    <form method="post" action="{{ path('app_admin_offer_status', {id: o.id, status: 'rejected'}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('mod_offer_' ~ o.id) }}">
+                        <button class="btn btn-sm btn-danger">Refuser</button>
+                    </form>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="3" class="text-muted">Aucune offre en attente.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-white fw-bold">Gestion des utilisateurs</div>
+    <table class="table mb-0">
+        <thead><tr><th>Nom</th><th>Email</th><th>Rôles</th><th>État</th><th>Action</th></tr></thead>
+        <tbody>
+        {% for u in users %}
+            <tr>
+                <td>{{ u.fullName }}</td>
+                <td>{{ u.email }}</td>
+                <td>{{ u.roles|join(', ') }}</td>
+                <td>{{ u.isBlocked ? 'Bloqué' : 'Actif' }}</td>
+                <td>
+                    <form method="post" action="{{ path('app_admin_user_block', {id: u.id}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('block_user_' ~ u.id) }}">
+                        <button class="btn btn-sm btn-outline-danger">{{ u.isBlocked ? 'Débloquer' : 'Bloquer' }}</button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white fw-bold">Litiges & Remboursements</div>
+    <table class="table mb-0">
+        <thead><tr><th>#</th><th>Étudiant</th><th>Offre</th><th>Statut</th><th>Action</th></tr></thead>
+        <tbody>
+        {% for b in bookings %}
+            <tr>
+                <td>#{{ b.id }}</td>
+                <td>{{ b.student.email }}</td>
+                <td>{{ b.offer.title }}</td>
+                <td>{{ b.status }}</td>
+                <td>
+                    {% if b.status != 'rembourse' %}
+                        <form method="post" action="{{ path('app_admin_booking_refund', {id: b.id}) }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('refund_booking_' ~ b.id) }}">
+                            <button class="btn btn-sm btn-outline-warning">Rembourser</button>
+                        </form>
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
