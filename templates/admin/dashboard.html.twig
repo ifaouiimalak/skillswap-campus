@@ -1,0 +1,65 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard Admin — SkillSwap Campus{% endblock %}
+
+{% block body %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <h1 class="h3 fw-bold mb-0">Tableau de bord Administrateur</h1>
+    <div class="d-flex gap-2">
+        <a href="{{ path('app_admin_moderation') }}" class="btn btn-outline-warning btn-sm">Modération ({{ pendingOffersCount }})</a>
+        <a href="{{ path('app_admin_badge_index') }}" class="btn btn-outline-primary btn-sm">Badges</a>
+        <a href="{{ path('app_admin_export_csv') }}" class="btn btn-success btn-sm">Exporter CSV</a>
+    </div>
+</div>
+
+<form method="get" class="mb-4 d-flex gap-2 align-items-center">
+    <label class="small text-muted">Période :</label>
+    <select name="days" class="form-select form-select-sm w-auto" onchange="this.form.submit()">
+        <option value="7" {% if days == 7 %}selected{% endif %}>7 derniers jours</option>
+        <option value="30" {% if days == 30 %}selected{% endif %}>30 derniers jours</option>
+        <option value="90" {% if days == 90 %}selected{% endif %}>90 derniers jours</option>
+    </select>
+</form>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="card border-0 shadow-sm p-3"><div class="small text-muted">CA simulé</div><div class="h3 fw-bold text-primary">{{ revenueEur|number_format(2) }} TND</div></div></div>
+    <div class="col-md-3"><div class="card border-0 shadow-sm p-3"><div class="small text-muted">Taux de remplissage</div><div class="h3 fw-bold text-success">{{ fillRate }} %</div></div></div>
+    <div class="col-md-3"><div class="card border-0 shadow-sm p-3"><div class="small text-muted">Taux de rétention</div><div class="h3 fw-bold text-info">{{ retentionRate }} %</div></div></div>
+    <div class="col-md-3"><div class="card border-0 shadow-sm p-3"><div class="small text-muted">Réservations ({{ days }}j)</div><div class="h3 fw-bold text-dark">{{ totalBookings }}</div></div></div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm p-3">
+            <h2 class="h6 fw-bold">Compétences populaires (offres)</h2>
+            <canvas id="skillsChart"></canvas>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm p-3">
+            <h2 class="h6 fw-bold">Répartition des réservations par statut</h2>
+            <canvas id="statusChart"></canvas>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+new Chart(document.getElementById('skillsChart'), {
+    type: 'bar',
+    data: {
+        labels: {{ skillLabels|json_encode|raw }},
+        datasets: [{ label: 'Nombre d\'offres', data: {{ skillCounts|json_encode|raw }}, backgroundColor: '#4f46e5' }]
+    }
+});
+new Chart(document.getElementById('statusChart'), {
+    type: 'doughnut',
+    data: {
+        labels: {{ statusLabels|json_encode|raw }},
+        datasets: [{ data: {{ statusValues|json_encode|raw }}, backgroundColor: ['#4f46e5', '#06b6d4', '#10b981', '#ef4444', '#f59e0b'] }]
+    }
+});
+</script>
+{% endblock %}
